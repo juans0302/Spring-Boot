@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 500 | Pawtok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-main: #facc15;
+            --red-main: #dc2626;
+            --font-main: 'Orbitron', 'Rajdhani', 'Arial Black', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+            background:
+                linear-gradient(45deg, rgba(250, 204, 21, 0.08) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(220, 38, 38, 0.10) 25%, transparent 25%),
+                radial-gradient(circle at center, #1f0000 0%, #0a0000 45%, #000000 100%);
+            background-size: 70px 70px, 70px 70px, 100% 100%;
+            animation: bgShift 4s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            content: "WARNING WARNING WARNING WARNING WARNING WARNING";
+            position: absolute;
+            top: 28px;
+            left: -10%;
+            width: 120%;
+            padding: 14px 0;
+            background: repeating-linear-gradient(
+                45deg,
+                #facc15 0,
+                #facc15 18px,
+                #111827 18px,
+                #111827 36px
+            );
+            color: #000000;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.35em;
+            transform: rotate(-3deg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        body::after {
+            content: "SYSTEM FAILURE • ACCESS DENIED • CRITICAL ERROR";
+            position: absolute;
+            bottom: 32px;
+            left: -10%;
+            width: 120%;
+            padding: 14px 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                #dc2626 0,
+                #dc2626 18px,
+                #111827 18px,
+                #111827 36px
+            );
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.28em;
+            transform: rotate(3deg);
+            box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .error-page {
+            width: 100%;
+            max-width: 980px;
+            min-height: 540px;
+            position: relative;
+            z-index: 3;
+            padding: 58px 50px;
+            border-radius: 18px;
+            background:
+                linear-gradient(145deg, rgba(25, 0, 0, 0.96), rgba(8, 8, 8, 0.98));
+            border: 3px solid var(--red-main);
+            box-shadow:
+                0 0 0 6px rgba(250, 204, 21, 0.18),
+                0 0 45px rgba(220, 38, 38, 0.45),
+                0 35px 90px rgba(0, 0, 0, 0.85),
+                inset 0 0 45px rgba(220, 38, 38, 0.12);
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            align-items: center;
+            gap: 38px;
+            overflow: hidden;
+            animation: wholeZoom 2.2s ease-in-out infinite alternate;
+        }
+
+        .error-page::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 2px dashed rgba(250, 204, 21, 0.45);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .error-page::after {
+            content: "DANGER";
+            position: absolute;
+            right: -70px;
+            top: 70px;
+            width: 300px;
+            padding: 12px 0;
+            background: var(--red-main);
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.22em;
+            transform: rotate(38deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .titulo {
+            position: relative;
+            z-index: 4;
+            font-size: clamp(2rem, 5vw, 4.4rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 22px;
+            line-height: 0.95;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .codigo-wrap {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 330px;
+            border-radius: 14px;
+            background:
+                linear-gradient(135deg, rgba(220, 38, 38, 0.20), transparent 45%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(250, 204, 21, 0.12) 0,
+                    rgba(250, 204, 21, 0.12) 12px,
+                    transparent 12px,
+                    transparent 24px
+                ),
+                #050505;
+            border: 3px solid rgba(250, 204, 21, 0.85);
+            box-shadow:
+                inset 0 0 35px rgba(220, 38, 38, 0.24),
+                0 22px 55px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+        }
+
+        .codigo-wrap::before {
+            content: "ALERTA CRÍTICA";
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            padding: 8px 14px;
+            background: var(--blue-main);
+            color: #000000;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.18em;
+            border-radius: 4px;
+        }
+
+        .codigo-wrap::after {
+            content: "";
+            position: absolute;
+            width: 115%;
+            height: 8px;
+            background: var(--red-main);
+            box-shadow:
+                0 0 18px rgba(220, 38, 38, 0.9),
+                0 65px 0 rgba(220, 38, 38, 0.45),
+                0 -65px 0 rgba(220, 38, 38, 0.45);
+            animation: scanDanger 2s linear infinite;
+        }
+
+        .codigo {
+            position: relative;
+            z-index: 5;
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 1000;
+            line-height: 0.85;
+            letter-spacing: -0.11em;
+            margin-bottom: 0;
+            color: var(--red-main);
+            display: inline-block;
+            transform-origin: center;
+            animation:
+                wiggle404 0.35s ease-in-out infinite,
+                color404 1.2s steps(2, end) infinite;
+            text-shadow:
+                0 0 8px rgba(220, 38, 38, 1),
+                0 0 22px rgba(220, 38, 38, 0.85),
+                0 0 50px rgba(220, 38, 38, 0.55),
+                5px 5px 0 #000000;
+        }
+
+        .codigo::before {
+            content: "404";
+            position: absolute;
+            inset: 0;
+            color: var(--blue-main);
+            transform: translate(10px, 10px);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.85;
+        }
+
+        .descripcion {
+            position: relative;
+            z-index: 4;
+            max-width: 470px;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 34px;
+            line-height: 1.65;
+            text-align: left;
+            color: #fecaca;
+        }
+
+        .btn-volver {
+            position: relative;
+            z-index: 4;
+            padding: 16px 38px;
+            background: var(--red-main);
+            color: #ffffff;
+            border: 2px solid var(--blue-main);
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            box-shadow:
+                0 0 22px rgba(220, 38, 38, 0.65),
+                8px 8px 0 rgba(250, 204, 21, 0.85);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            animation: buttonShift 1.8s steps(2, end) infinite;
+            display: block;
+            width: fit-content;
+        }
+
+        .btn-volver:hover {
+            transform: translate(-5px, -5px);
+            box-shadow:
+                0 0 30px rgba(250, 204, 21, 0.65),
+                13px 13px 0 rgba(220, 38, 38, 0.9);
+        }
+
+        .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(22px);
+            animation: letterFadeUp 0.6s ease forwards;
+        }
+
+        .char-right {
+            display: inline-block;
+            opacity: 0;
+            transform: translateX(26px);
+            color: #fecaca;
+            animation-name: letterFadeRightToLeft, textShift;
+            animation-duration: 0.5s, 1.8s;
+            animation-timing-function: ease, steps(2, end);
+            animation-fill-mode: forwards, forwards;
+            animation-iteration-count: 1, infinite;
+        }
+
+        .btn-fade {
+            display: inline-block;
+            opacity: 0;
+            animation: fadeOnly 0.9s ease forwards;
+        }
+
+        .space {
+            display: inline-block;
+            width: 0.28em;
+        }
+
+        .titulo .char {
+            color: #ffffff;
+            animation-name: letterFadeUp, titleShift;
+            animation-duration: 0.6s, 1.8s;
+            animation-timing-function: ease, steps(2, end);
+            animation-fill-mode: forwards, forwards;
+            animation-iteration-count: 1, infinite;
+        }
+
+        @keyframes letterFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(0.95);
+                filter: blur(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes letterFadeRightToLeft {
+            from {
+                opacity: 0;
+                transform: translateX(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeOnly {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes wiggle404 {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(-3px, 2px) rotate(-1deg);
+            }
+
+            50% {
+                transform: translate(3px, -2px) rotate(1deg);
+            }
+
+            75% {
+                transform: translate(-2px, -1px) rotate(-1deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        @keyframes wholeZoom {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            100% {
+                transform: scale(1.015) rotate(-0.4deg);
+            }
+        }
+
+        @keyframes color404 {
+            0% {
+                color: var(--red-main);
+                text-shadow:
+                    0 0 8px rgba(220, 38, 38, 1),
+                    0 0 22px rgba(220, 38, 38, 0.85),
+                    0 0 50px rgba(220, 38, 38, 0.55),
+                    5px 5px 0 #000000;
+            }
+
+            100% {
+                color: var(--blue-main);
+                text-shadow:
+                    0 0 8px rgba(250, 204, 21, 1),
+                    0 0 22px rgba(250, 204, 21, 0.7),
+                    0 0 50px rgba(220, 38, 38, 0.45),
+                    5px 5px 0 #000000;
+            }
+        }
+
+        @keyframes bgShift {
+            0% {
+                filter: brightness(1);
+                background-position: 0 0, 0 0, center;
+            }
+
+            100% {
+                filter: brightness(1.18);
+                background-position: 70px 70px, -70px -70px, center;
+            }
+        }
+
+        @keyframes buttonShift {
+            0% {
+                background: var(--red-main);
+                color: #ffffff;
+            }
+
+            100% {
+                background: #7f1d1d;
+                color: var(--blue-main);
+            }
+        }
+
+        @keyframes titleShift {
+            0% {
+                color: #ffffff;
+                text-shadow: 0 0 18px rgba(220, 38, 38, 0.55);
+            }
+
+            100% {
+                color: var(--blue-main);
+                text-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+            }
+        }
+
+        @keyframes textShift {
+            0% {
+                color: #fecaca;
+            }
+
+            100% {
+                color: #fef08a;
+            }
+        }
+
+        @keyframes scanDanger {
+            0% {
+                transform: translateY(-170px);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(170px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 800px) {
+            body::before,
+            body::after {
+                font-size: 10px;
+                letter-spacing: 0.18em;
+            }
+
+            .error-page {
+                grid-template-columns: 1fr;
+                padding: 42px 26px;
+                min-height: auto;
+            }
+
+            .titulo,
+            .descripcion {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .codigo-wrap {
+                min-height: 260px;
+                order: -1;
+            }
+
+            .btn-volver {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="error-page">
+    <h1 class="titulo">Error Interno del Servidor</h1>
+    
+    <div class="codigo-wrap">
+        <div class="codigo">500</div>
+    </div>
+
+    <p class="descripcion">
+        Algo salió mal en nuestros servidores. Estamos trabajando para solucionarlo. 
+        Por favor, intenta de nuevo más tarde.
+    </p>
+
+    <button class="btn-volver" onclick="window.location.href='/formulario.html'">
+        Volver al inicio
+    </button>
+</main>
+</body>
+</html>

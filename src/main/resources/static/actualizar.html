@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Mascota | Pawtok</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 id="titulo">Actualizar Mascota</h1>
+
+        <div class="idioma-botones">
+            <button type="button" id="btn-es" class="btn-lang active-lang"
+                onclick="cambiarIdioma('es')">Español</button>
+            <button type="button" id="btn-en" class="btn-lang" onclick="cambiarIdioma('en')">English</button>
+            <button type="button" id="btn-pt" class="btn-lang" onclick="cambiarIdioma('pt')">Português</button>
+        </div>
+
+        <form id="formActualizar" enctype="multipart/form-data">
+            <div class="input-group">
+                <label for="id" id="lbl-id">ID de la mascota</label>
+                <input type="number" id="id" name="id" placeholder="Ej: 101" required>
+            </div>
+
+            <div class="input-group">
+                <label for="nombre" id="lbl-nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Nombre de la mascota" required>
+            </div>
+
+            <div class="input-group">
+                <label for="especie" id="lbl-especie">Especie</label>
+                <input type="text" id="especie" name="especie" placeholder="Perro, Gato..." required>
+            </div>
+
+            <div class="input-group">
+                <label for="raza" id="lbl-raza">Raza</label>
+                <input type="text" id="raza" name="raza" placeholder="Labrador..." required>
+            </div>
+
+            <div class="input-group">
+                <label for="edad" id="lbl-edad">Edad</label>
+                <input type="text" id="edad" name="edad" placeholder="3 años..." required>
+            </div>
+
+            <div class="input-group">
+                <label for="ubicacion" id="lbl-ubicacion">Ubicación</label>
+                <input type="text" id="ubicacion" name="ubicacion" placeholder="Bogotá, Cundinamarca...">
+            </div>
+
+            <div class="input-group">
+                <label for="imagen" id="lbl-imagen">Imagen</label>
+                <input type="file" id="imagen" name="imagen" accept="image/*">
+            </div>
+
+            <button type="submit" id="btn-submit">Actualizar Datos</button>
+            <button type="button" id="btn-volver" class="btn-volver"
+                onclick="window.location.href='formulario.html'">Volver</button>
+        </form>
+
+        <p id="mensaje"></p>
+    </div>
+
+    <script>
+        let idiomaActual = "es";
+
+        function cambiarIdioma(lang) {
+            idiomaActual = lang;
+            document.documentElement.lang = lang;
+
+            const btnEs = document.getElementById('btn-es');
+            const btnEn = document.getElementById('btn-en');
+            const btnPt = document.getElementById('btn-pt');
+
+            btnEs.classList.remove('active-lang');
+            btnEn.classList.remove('active-lang');
+            btnPt.classList.remove('active-lang');
+
+            if (lang === 'es') {
+                btnEs.classList.add('active-lang');
+                document.getElementById("titulo").innerText = "Actualizar Mascota";
+                document.getElementById("lbl-id").innerText = "ID de la mascota";
+                document.getElementById("lbl-nombre").innerText = "Nombre";
+                document.getElementById("lbl-especie").innerText = "Especie";
+                document.getElementById("lbl-raza").innerText = "Raza";
+                document.getElementById("lbl-edad").innerText = "Edad";
+                document.getElementById("lbl-ubicacion").innerText = "Ubicación (Opcional)";
+                document.getElementById("btn-submit").innerText = "Actualizar Datos";
+                document.getElementById("lbl-imagen").innerText = "Imagen (Opcional)";
+                document.getElementById("btn-volver").innerText = "Volver";
+                document.getElementById("id").placeholder = "Ej: 101";
+                document.getElementById("nombre").placeholder = "Nombre de la mascota";
+                document.getElementById("especie").placeholder = "Perro, Gato...";
+                document.getElementById("raza").placeholder = "Labrador...";
+                document.getElementById("edad").placeholder = "3 años...";
+                document.getElementById("ubicacion").placeholder = "Bogotá, Cundinamarca...";
+            } else if (lang === 'en') {
+                btnEn.classList.add('active-lang');
+                document.getElementById("titulo").innerText = "Update Pet";
+                document.getElementById("lbl-id").innerText = "Pet ID";
+                document.getElementById("lbl-nombre").innerText = "Name";
+                document.getElementById("lbl-especie").innerText = "Species";
+                document.getElementById("lbl-raza").innerText = "Breed";
+                document.getElementById("lbl-edad").innerText = "Age";
+                document.getElementById("lbl-ubicacion").innerText = "Location (Optional)";
+                document.getElementById("lbl-imagen").innerText = "Image (Optional)";
+                document.getElementById("btn-submit").innerText = "Update Data";
+                document.getElementById("btn-volver").innerText = "Back";
+                document.getElementById("id").placeholder = "Ex: 101";
+                document.getElementById("nombre").placeholder = "Pet name";
+                document.getElementById("especie").placeholder = "Dog, Cat...";
+                document.getElementById("raza").placeholder = "Labrador...";
+                document.getElementById("edad").placeholder = "3 years...";
+                document.getElementById("ubicacion").placeholder = "New York, USA...";
+            } else if (lang === 'pt') {
+                btnPt.classList.add('active-lang');
+                document.getElementById("titulo").innerText = "Atualizar Pet";
+                document.getElementById("lbl-id").innerText = "ID do Pet";
+                document.getElementById("lbl-nombre").innerText = "Nome";
+                document.getElementById("lbl-especie").innerText = "Espécie";
+                document.getElementById("lbl-raza").innerText = "Raça";
+                document.getElementById("lbl-edad").innerText = "Idade";
+                document.getElementById("lbl-ubicacion").innerText = "Localização (Opcional)";
+                document.getElementById("lbl-imagen").innerText = "Imagem (Opcional)";
+                document.getElementById("btn-submit").innerText = "Atualizar Dados";
+                document.getElementById("btn-volver").innerText = "Voltar";
+                document.getElementById("id").placeholder = "Ex: 101";
+                document.getElementById("nombre").placeholder = "Nome do pet";
+                document.getElementById("especie").placeholder = "Cachorro, Gato...";
+                document.getElementById("raza").placeholder = "Labrador...";
+                document.getElementById("edad").placeholder = "3 anos...";
+                document.getElementById("ubicacion").placeholder = "São Paulo, SP...";
+            }
+        }
+
+        document.getElementById("formActualizar").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            try {
+                const response = await fetch("/api/mascotas/actualizar", {
+                    method: "PUT",
+                    headers: {
+                        "lang": idiomaActual
+                    },
+                    body: formData
+                });
+
+                const texto = await response.text();
+                document.getElementById("mensaje").innerText = texto;
+            } catch (error) {
+                let errorMsg = "Error al actualizar la mascota";
+                if (idiomaActual === "en") errorMsg = "Error updating pet";
+                if (idiomaActual === "pt") errorMsg = "Erro ao atualizar o pet";
+                document.getElementById("mensaje").innerText = errorMsg;
+                console.error(error);
+            }
+        });
+    </script>
+
+    <script src="/inactividad.js"></script>
+</body>
+
+</html>

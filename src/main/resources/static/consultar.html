@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Mascotas | Pawtok</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 id="titulo">Consultar Mascotas</h1>
+
+        <div class="idioma-botones">
+            <button type="button" id="btn-es" class="btn-lang active-lang"
+                onclick="cambiarIdioma('es')">Español</button>
+            <button type="button" id="btn-en" class="btn-lang" onclick="cambiarIdioma('en')">English</button>
+            <button type="button" id="btn-pt" class="btn-lang" onclick="cambiarIdioma('pt')">Português</button>
+            <button type="button" class="btn-lang" style="margin-left:1rem; border:none;" onclick="window.location.href='formulario.html'">Mascotas</button>
+            <button type="button" class="btn-lang" style="margin-left:0.5rem; border:none;" onclick="window.location.href='favoritos.html'">Favoritos</button>
+            <button type="button" class="btn-lang" style="margin-left:0.5rem; border:none;" onclick="window.location.href='adopciones.html'">Adopciones</button>
+        </div>
+
+        <h2 class="subtitulo" id="subtitulo-id">Consultar por ID</h2>
+        <form id="formConsultarId">
+            <div class="input-group">
+                <label for="id" id="lbl-id">ID de la mascota</label>
+                <input type="number" id="id" name="id" placeholder="Ej: 101" required>
+            </div>
+
+            <button type="submit" id="btn-consultar-id">Consultar por ID</button>
+            <button type="button" id="btn-volver" class="btn-volver"
+                onclick="window.location.href='formulario.html'">Volver</button>
+        </form>
+
+        <p id="resultadoId" class="resultado-box"></p>
+
+        <div class="consultar-todos-section">
+            <h2 class="subtitulo" id="subtitulo-todos">Consultar todos</h2>
+            <button type="button" id="btn-consultar-todos" class="btn-consultar-todos"
+                onclick="consultarTodos()">Consultar todos</button>
+        </div>
+
+        <div id="resultadoTodos" class="resultado-box"></div>
+    </div>
+
+    <script>
+        let idiomaActual = 'es';
+        let labels = {
+            es: { id: "ID", nombre: "Nombre", mascotaNoEncontrada: "Mascota no encontrada", errorConsultarC: "Error al consultar la mascota", noMascotas: "No hay mascotas registradas", errorConsultarT: "Error al consultar las mascotas", lblEspecie: "Especie", lblRaza: "Raza", lblEdad: "Edad", lblUbicacion: "Ubicación" },
+            en: { id: "ID", nombre: "Name", mascotaNoEncontrada: "Pet not found", errorConsultarC: "Error querying pet", noMascotas: "No pets registered", errorConsultarT: "Error querying pets", lblEspecie: "Species", lblRaza: "Breed", lblEdad: "Age", lblUbicacion: "Location" },
+            pt: { id: "ID", nombre: "Nome", mascotaNoEncontrada: "Pet não encontrado", errorConsultarC: "Erro ao consultar o pet", noMascotas: "Nenhum pet registrado", errorConsultarT: "Erro ao consultar os pets", lblEspecie: "Espécie", lblRaza: "Raça", lblEdad: "Idade", lblUbicacion: "Localização" }
+        };
+
+        function cambiarIdioma(lang) {
+            idiomaActual = lang;
+            document.documentElement.lang = lang;
+
+            const btnEs = document.getElementById('btn-es');
+            const btnEn = document.getElementById('btn-en');
+            const btnPt = document.getElementById('btn-pt');
+
+            btnEs.classList.remove('active-lang');
+            btnEn.classList.remove('active-lang');
+            btnPt.classList.remove('active-lang');
+
+            if (lang === 'es') {
+                btnEs.classList.add('active-lang');
+                document.title = "Consultar Mascotas | Pawtok";
+                document.getElementById("titulo").innerText = "Consultar Mascotas";
+                document.getElementById("subtitulo-id").innerText = "Consultar por ID";
+                document.getElementById("lbl-id").innerText = "ID de la mascota";
+                document.getElementById("id").placeholder = "Ej: 101";
+                document.getElementById("btn-consultar-id").innerText = "Consultar por ID";
+                document.getElementById("btn-volver").innerText = "Volver";
+                document.getElementById("subtitulo-todos").innerText = "Consultar todos";
+                document.getElementById("btn-consultar-todos").innerText = "Consultar todos";
+            } else if (lang === 'en') {
+                btnEn.classList.add('active-lang');
+                document.title = "Consult Pets | Pawtok";
+                document.getElementById("titulo").innerText = "Consult Pets";
+                document.getElementById("subtitulo-id").innerText = "Consult by ID";
+                document.getElementById("lbl-id").innerText = "Pet ID";
+                document.getElementById("id").placeholder = "Ex: 101";
+                document.getElementById("btn-consultar-id").innerText = "Consult by ID";
+                document.getElementById("btn-volver").innerText = "Back";
+                document.getElementById("subtitulo-todos").innerText = "Consult all";
+                document.getElementById("btn-consultar-todos").innerText = "Consult all";
+            } else if (lang === 'pt') {
+                btnPt.classList.add('active-lang');
+                document.title = "Consultar Pets | Pawtok";
+                document.getElementById("titulo").innerText = "Consultar Pets";
+                document.getElementById("subtitulo-id").innerText = "Consultar por ID";
+                document.getElementById("lbl-id").innerText = "ID do Pet";
+                document.getElementById("id").placeholder = "Ex: 101";
+                document.getElementById("btn-consultar-id").innerText = "Consultar por ID";
+                document.getElementById("btn-volver").innerText = "Voltar";
+                document.getElementById("subtitulo-todos").innerText = "Consultar todos";
+                document.getElementById("btn-consultar-todos").innerText = "Consultar todos";
+            }
+        }
+
+        document.getElementById("formConsultarId").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const id = document.getElementById("id").value;
+
+            try {
+                const response = await fetch("/api/mascotas/" + id, {
+                    method: "GET"
+                });
+
+                const data = await response.json();
+
+                if (!data || !data.id_mascota) {
+                    document.getElementById("resultadoId").innerText = labels[idiomaActual].mascotaNoEncontrada;
+                    return;
+                }
+
+                let fotoHtmlId = '';
+                if (data.foto) {
+                    fotoHtmlId = `<div style="text-align: center; margin-bottom: 15px;"><img src="/api/mascotas/uploads/${data.foto}" alt="Foto de ${data.nombre}" style="max-width: 200px; height: auto; border-radius: 8px;"></div>`;
+                }
+
+                document.getElementById("resultadoId").innerHTML =
+                    fotoHtmlId +
+                    "<strong>" + labels[idiomaActual].id + ":</strong> " + data.id_mascota + "<br>" +
+                    "<strong>" + labels[idiomaActual].nombre + ":</strong> " + data.nombre + "<br>" +
+                    "<strong>" + labels[idiomaActual].lblEspecie + ":</strong> " + data.especie + "<br>" +
+                    "<strong>" + labels[idiomaActual].lblRaza + ":</strong> " + data.raza + "<br>" +
+                    "<strong>" + labels[idiomaActual].lblEdad + ":</strong> " + data.edad + "<br>" +
+                    "<strong>" + labels[idiomaActual].lblUbicacion + ":</strong> " + (data.ubicacion || 'N/A');
+            } catch (error) {
+                document.getElementById("resultadoId").innerText = labels[idiomaActual].errorConsultarC;
+                console.error(error);
+            }
+        });
+
+        async function consultarTodos() {
+            try {
+                const response = await fetch("/api/mascotas/consultarTodos", {
+                    method: "GET"
+                });
+
+                const data = await response.json();
+
+                if (!data || data.length === 0) {
+                    document.getElementById("resultadoTodos").innerText = labels[idiomaActual].noMascotas;
+                    return;
+                }
+
+                let html = "";
+
+                data.forEach(mascota => {
+                    let fotoHtml = '';
+                    if (mascota.foto) {
+                        fotoHtml = `<div style="text-align: center; margin-bottom: 15px;"><img src="/api/mascotas/uploads/${mascota.foto}" alt="Foto de ${mascota.nombre}" style="max-width: 200px; height: auto; border-radius: 8px;"></div>`;
+                    }
+
+                    html += `
+                    <div class="refugio-card">
+                        ${fotoHtml}
+                        <p><strong>${labels[idiomaActual].id}:</strong> ${mascota.id_mascota}</p>
+                        <p><strong>${labels[idiomaActual].nombre}:</strong> ${mascota.nombre}</p>
+                        <p><strong>${labels[idiomaActual].lblEspecie}:</strong> ${mascota.especie}</p>
+                        <p><strong>${labels[idiomaActual].lblRaza}:</strong> ${mascota.raza}</p>
+                        <p><strong>${labels[idiomaActual].lblEdad}:</strong> ${mascota.edad}</p>
+                        <p><strong>${labels[idiomaActual].lblUbicacion}:</strong> ${mascota.ubicacion || 'N/A'}</p>
+                    </div>
+                `;
+                });
+
+                document.getElementById("resultadoTodos").innerHTML = html;
+            } catch (error) {
+                document.getElementById("resultadoTodos").innerText = labels[idiomaActual].errorConsultarT;
+                console.error(error);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
